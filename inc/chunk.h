@@ -1,0 +1,25 @@
+#ifndef clox_chunk_h
+#define clox_chunk_h
+
+#include "common.h"
+#include "value.h"
+
+typedef enum {
+    OP_CONSTANT,
+    OP_RETURN,
+} OpCode;
+
+typedef struct {
+    usize count;    // Nystrom uses int (i32) for these,
+    usize capacity; // but indexing and pointers are based on size_t (usize).
+    u8* code;
+    usize* lines;
+    ValueArray constants;
+} Chunk;
+
+void init_chunk(Chunk* chunk);
+void write_chunk(Chunk* chunk, u8 byte, usize line);
+void free_chunk(Chunk* chunk);
+usize add_constant(Chunk* chunk, Value value);
+
+#endif
