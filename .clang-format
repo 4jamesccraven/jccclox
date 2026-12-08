@@ -20,6 +20,8 @@ BraceWrapping:
   BeforeElse: false
   BeforeLambdaBody: false
 
+IndentCaseLabels: true
+
 AllowShortEnumsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
